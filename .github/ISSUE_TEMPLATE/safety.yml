@@ -1,0 +1,82 @@
+name: Safety Function
+description: Safety-critical work (arming, brake/hold, kill-switch, geofence, failsafe)
+title: '[Safety] '
+type: Feature
+labels: ["wp:safety"]
+body:
+  - type: textarea
+    id: safety-function
+    attributes:
+      label: Safety function
+      description: Identify the safety function and the protective behaviour it provides.
+      placeholder: Kill-switch that immediately disarms motors irrespective of flight mode.
+    validations:
+      required: true
+
+  - type: textarea
+    id: hazard-addressed
+    attributes:
+      label: Hazard addressed
+      description: Describe the hazard or failure mode this function mitigates.
+      placeholder: Uncommanded flight or fly-away endangering personnel and property.
+    validations:
+      required: true
+
+  - type: textarea
+    id: mitigation-behaviour
+    attributes:
+      label: Mitigation / behaviour
+      description: Specify the precise behaviour, triggers, thresholds and the resulting safe state.
+      placeholder: On kill-switch assertion, command immediate disarm and inhibit re-arm until a deliberate reset.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: >-
+        State the verifiable conditions under which the safety function is accepted. Phrase each as a checkable
+        assertion; these criteria seed the failing tests written first under TDD.
+      placeholder: |
+        - [ ] Kill-switch disarms within one control cycle from any mode.
+        - [ ] Re-arm is inhibited until an explicit reset.
+    validations:
+      required: true
+
+  - type: textarea
+    id: testing-criteria
+    attributes:
+      label: Testing criteria
+      description: >-
+        Describe the tests that prove the safety behaviour, exercised under software-in-the-loop (SITL) where relevant.
+        Following TDD, author failing tests first, implement to pass, then confirm at review.
+      placeholder: |
+        - SITL scenario asserting disarm on kill-switch from each flight mode.
+        - Unit tests for the re-arm inhibition logic.
+    validations:
+      required: true
+
+  - type: input
+    id: requirement-ids
+    attributes:
+      label: Requirement IDs
+      description: Traceable requirement identifiers this safety function satisfies.
+      placeholder: 'SYS-020, SW-021, UNIT-021'
+    validations:
+      required: false
+
+  - type: textarea
+    id: review-checklist
+    attributes:
+      label: Review checklist
+      description: Confirm each safety control before sign-off.
+      value: |
+        - [ ] Kill-switch altitude guard tested
+        - [ ] Arming gate cannot be bypassed
+        - [ ] Geofence breach -> hold
+        - [ ] Waypoint floor enforced
+        - [ ] Failsafe transitions covered
+        - [ ] Every MAVLink command validated before send
+    validations:
+      required: false

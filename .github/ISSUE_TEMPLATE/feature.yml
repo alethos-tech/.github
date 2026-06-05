@@ -1,0 +1,57 @@
+name: Feature / Task
+description: A unit of implementation work
+title: '[Feature] '
+type: Feature
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the work to be done and the outcome it should achieve.
+      placeholder: Implement the geofence breach handler that commands a hold on boundary violation.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: >-
+        State the observable, verifiable conditions that must hold for this work to be accepted.
+        Phrase each as a checkable assertion; these criteria seed the failing tests written first under TDD.
+      placeholder: |
+        - [ ] Given a breach, the vehicle transitions to hold within 200 ms.
+        - [ ] No further waypoints are accepted while in hold.
+    validations:
+      required: true
+
+  - type: textarea
+    id: testing-criteria
+    attributes:
+      label: Testing criteria
+      description: >-
+        Describe the tests that prove the acceptance criteria. Following TDD, these tests are authored to fail first,
+        then made to pass by the implementation, and finally confirmed at review.
+      placeholder: |
+        - Unit tests covering the breach state machine transitions.
+        - Integration test asserting hold is commanded on a simulated breach.
+    validations:
+      required: true
+
+  - type: input
+    id: requirement-ids
+    attributes:
+      label: Requirement IDs
+      description: Traceable requirement identifiers this work satisfies.
+      placeholder: 'SYS-020, SW-021, UNIT-021'
+    validations:
+      required: false
+
+  - type: input
+    id: dependencies
+    attributes:
+      label: Dependencies / blocked by
+      description: Issues that must be resolved before this work can proceed.
+      placeholder: '#41'
+    validations:
+      required: false

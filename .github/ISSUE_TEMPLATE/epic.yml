@@ -1,0 +1,25 @@
+name: Epic
+description: Milestone-level tracking issue
+title: '[Epic] '
+type: Epic
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: A concise statement of the epic and the value it delivers.
+      placeholder: Establish end-to-end telemetry with GNSS time synchronisation across the fleet.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope-and-goals
+    attributes:
+      label: Scope & goals
+      description: Define what is in scope, what is explicitly out of scope, and the measurable goals that signal completion.
+      placeholder: |
+        In scope: ...
+        Out of scope: ...
+        Goals / definition of done: ...
+    validations:
+      required: true

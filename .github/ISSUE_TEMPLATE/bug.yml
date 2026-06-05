@@ -1,0 +1,77 @@
+name: Bug
+description: A defect to fix
+title: '[Bug] '
+type: Bug
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Summarise the defect and its impact.
+      placeholder: The arming gate occasionally permits arming while the geofence is unset.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Provide the minimal, deterministic steps that trigger the defect.
+      placeholder: |
+        1. Launch the ground station without loading a geofence.
+        2. Issue an arm command.
+        3. Observe that arming succeeds.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behaviour
+    attributes:
+      label: Expected behaviour
+      description: Describe what should happen.
+      placeholder: Arming is refused until a valid geofence is loaded.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-behaviour
+    attributes:
+      label: Actual behaviour
+      description: Describe what actually happens.
+      placeholder: Arming succeeds and the vehicle reports armed with no geofence active.
+    validations:
+      required: true
+
+  - type: textarea
+    id: fix-acceptance-criteria
+    attributes:
+      label: Fix acceptance criteria
+      description: >-
+        State the verifiable conditions under which the fix is accepted. Phrase each as a checkable assertion;
+        these criteria seed the failing regression test written first under TDD.
+      placeholder: |
+        - [ ] Arming is refused whenever no geofence is loaded.
+        - [ ] A regression test guards against recurrence.
+    validations:
+      required: true
+
+  - type: textarea
+    id: testing-criteria
+    attributes:
+      label: Testing criteria
+      description: >-
+        Describe the tests that prove the fix. Following TDD, write a failing test that reproduces the defect first,
+        then implement the fix to make it pass, and confirm at review.
+      placeholder: |
+        - Regression unit test asserting arming is blocked without a geofence.
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Relevant environment details such as build, hardware, OS or simulator version.
+      placeholder: 'PX4 v1.15, SITL, Ubuntu 24.04'
+    validations:
+      required: false

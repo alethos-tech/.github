@@ -1,0 +1,3 @@
+# Issue template chooser configuration (org default).
+# Blank issues are disabled to enforce ticket quality across the programme.
+blank_issues_enabled: false

@@ -1,0 +1,35 @@
+name: Spike / Research
+description: Time-boxed investigation producing a decision
+title: '[Spike] '
+type: Spike  # NB: requires the org "Spike" issue type
+body:
+  - type: textarea
+    id: research-question
+    attributes:
+      label: Research question
+      description: State the precise question the spike must answer.
+      placeholder: Which clock-discipline strategy best aligns GNSS PPS with the flight controller's monotonic clock?
+    validations:
+      required: true
+
+  - type: textarea
+    id: decision-deliverable
+    attributes:
+      label: Decision / deliverable expected
+      description: Describe the concrete decision, recommendation or artefact this spike must produce (for example an ADR, a prototype or a benchmark report).
+      placeholder: An ADR recommending a discipline approach, with measured drift figures supporting the choice.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: >-
+        State the verifiable conditions under which the spike is considered complete, for example the decision is
+        recorded, alternatives are weighed, and any prototype is reproducible.
+      placeholder: |
+        - [ ] A decision is recorded with rationale and trade-offs.
+        - [ ] Findings are reproducible from the documented steps.
+    validations:
+      required: true
